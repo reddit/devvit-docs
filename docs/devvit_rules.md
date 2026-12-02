@@ -62,7 +62,7 @@ You and your app(s) must:
 
 If your app is intended to be used by mods for moderation purposes, please consider how the app should be configured by mods and provide instructions in your app description. Your instructions should empower mods to know how to use your app safely and responsibly for community governance purposes.
 
-# Safety Rules
+## Safety Rules
 
 ### Protect redditors from harm
 
