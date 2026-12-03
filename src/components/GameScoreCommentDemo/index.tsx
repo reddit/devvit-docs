@@ -2,16 +2,44 @@ import React, { useState } from "react";
 
 import styles from "./styles.module.css";
 
-type Example = "incorrect" | "recommended";
+type Example = "incorrect" | "recommended" | "optional";
 
 const examples: Array<{ id: Example; label: string }> = [
-  { id: "incorrect", label: "Incorrect: top-level app comment" },
-  { id: "recommended", label: "Recommended: player reply" },
+  { id: "incorrect", label: "Incorrect: Top-Level App Comment" },
+  { id: "recommended", label: "Recommended: Score-Only Reply" },
+  { id: "optional", label: "Optional Player Comment" },
 ];
 
 export default function GameScoreCommentDemo(): React.ReactElement {
   const [activeExample, setActiveExample] = useState<Example>("incorrect");
+  const [optionalMessage, setOptionalMessage] = useState("");
+  const [postedMessage, setPostedMessage] = useState<string | null>(null);
+  const isIncorrect = activeExample === "incorrect";
   const isRecommended = activeExample === "recommended";
+  const isOptional = activeExample === "optional";
+  const showScoreReply =
+    isRecommended || (isOptional && postedMessage === "");
+  const showCustomTopLevel =
+    isOptional && postedMessage !== null && postedMessage.length > 0;
+
+  const routeHint =
+    postedMessage === null
+      ? optionalMessage.trim()
+        ? "With your message, the score can appear as a top-level comment."
+        : "Leave this blank to reply to the pinned score prompt."
+      : postedMessage
+        ? "Your score and message appear as a top-level comment."
+        : "Your score appears as a reply under the pinned prompt.";
+
+  function handlePostComment(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPostedMessage(optionalMessage.trim());
+  }
+
+  function handleMessageChange(value: string) {
+    setOptionalMessage(value);
+    setPostedMessage(null);
+  }
 
   return (
     <section aria-label="Game score comment examples" className={styles.wrapper}>
@@ -45,9 +73,11 @@ export default function GameScoreCommentDemo(): React.ReactElement {
         role="tabpanel"
       >
         <p className={styles.instructions}>
-          {isRecommended
-            ? "The player chooses to reply to the pinned prompt."
-            : "The app account posts a generic score as a top-level comment."}
+          {isIncorrect
+            ? "The app account posts a generic score as a top-level comment."
+            : isOptional
+              ? "Add a message to post at the top level, or leave it blank to reply under the pinned prompt."
+              : "The player chooses to reply to the pinned prompt."}
         </p>
 
         <article className={styles.post}>
@@ -68,6 +98,35 @@ export default function GameScoreCommentDemo(): React.ReactElement {
             Can you solve today&apos;s puzzle? Open the game to play.
           </p>
 
+          {isOptional ? (
+            <div className={styles.scoreComposer}>
+              <h4>Comment your score</h4>
+              <p className={styles.scoreSummary}>
+                Your score: 7/10 · Solved in 22 seconds
+              </p>
+              <form className={styles.scoreForm} onSubmit={handlePostComment}>
+                <label className={styles.srOnly} htmlFor="score-comment-input">
+                  Add a message (optional)
+                </label>
+                <textarea
+                  aria-label="Add a message (optional)"
+                  className={styles.scoreTextarea}
+                  id="score-comment-input"
+                  onChange={(event) => handleMessageChange(event.target.value)}
+                  placeholder="Add a message (optional)"
+                  rows={3}
+                  value={optionalMessage}
+                />
+                <button className={styles.scoreSubmit} type="submit">
+                  Post comment
+                </button>
+              </form>
+              <p aria-live="polite" className={styles.routeHint}>
+                {routeHint}
+              </p>
+            </div>
+          ) : null}
+
           <div aria-hidden="true" className={styles.postActions}>
             <span>↑ &nbsp;128&nbsp; ↓</span>
             <span>◯ &nbsp;24 comments</span>
@@ -79,7 +138,7 @@ export default function GameScoreCommentDemo(): React.ReactElement {
             <span>Sort by: Best⌄</span>
           </div>
 
-          {!isRecommended ? (
+          {isIncorrect ? (
             <div className={styles.comment}>
               <CommentMeta isApp name="daily-word-game" time="just now" />
               <p className={styles.commentBody}>
@@ -88,32 +147,53 @@ export default function GameScoreCommentDemo(): React.ReactElement {
               <CommentActions />
             </div>
           ) : (
-            <div className={styles.comment}>
-              <CommentMeta
-                isApp
-                isPinned
-                name="daily-word-game"
-                time="1 hr. ago"
-              />
-              <p className={styles.commentBody}>
-                Reply with your score after you finish today&apos;s puzzle.
-              </p>
-              <CommentActions />
-
-              <div className={styles.replyThread}>
+            <>
+              <PinnedPrompt showScoreReply={showScoreReply} />
+              {showCustomTopLevel ? (
                 <div className={styles.comment}>
                   <CommentMeta name="puzzle_player" time="just now" />
                   <p className={styles.commentBody}>
                     Score 7/10 · Solved in 22 seconds
+                    <br />
+                    {postedMessage}
                   </p>
                   <CommentActions />
                 </div>
-              </div>
-            </div>
+              ) : null}
+            </>
           )}
         </article>
       </div>
     </section>
+  );
+}
+
+function PinnedPrompt({ showScoreReply }: { showScoreReply: boolean }) {
+  return (
+    <div className={styles.comment}>
+      <CommentMeta
+        isApp
+        isPinned
+        name="daily-word-game"
+        time="1 hr. ago"
+      />
+      <p className={styles.commentBody}>
+        Reply with your score after you finish today&apos;s puzzle.
+      </p>
+      <CommentActions />
+
+      {showScoreReply ? (
+        <div className={styles.replyThread}>
+          <div className={styles.comment}>
+            <CommentMeta name="puzzle_player" time="just now" />
+            <p className={styles.commentBody}>
+              Score 7/10 · Solved in 22 seconds
+            </p>
+            <CommentActions />
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }
 

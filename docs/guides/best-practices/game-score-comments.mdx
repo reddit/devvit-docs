@@ -2,56 +2,60 @@ import GameScoreCommentDemo from "@site/src/components/GameScoreCommentDemo";
 
 # Commenting Game Scores
 
-Give players a clear choice when they want to share a score. For generic score
-comments written by the app, post as the player in reply to one stickied comment
-on the game post. This keeps repetitive score updates together and makes each
-comment easier for its author to report or delete.
+Players may want to share game scores, but repeated score-only comments can
+crowd the conversation. Keep generic score updates in one pinned thread and make
+sharing an explicit player choice. Submitting on the player's behalf also lets
+them report or delete their comment.
 
 ## Score comment examples
 
-Switch between the examples to compare a rejected pattern with the recommended
-comment thread.
+Compare a score-only reply, a score with optional player commentary, and a
+rejected top-level comment from the app account.
 
 <GameScoreCommentDemo />
 
+In the **Optional player comment** tab, leave the field blank or add a message,
+then select **Post comment** to preview where the score appears.
+
 ## What gets rejected
 
-A score-comment flow will be rejected when it:
+A game score-comment flow will be rejected when it:
 
-- Posts a comment automatically when a game starts, ends, or reaches a score.
-- Posts from the app account instead of the logged-in player.
-- Adds a generic score as a top-level comment instead of replying to the single
+- Posts a score automatically when a game starts, ends, or reaches a milestone.
+- Posts the score from the app account instead of the logged-in player.
+- Posts a score-only comment at the top level instead of replying to one
   stickied comment.
-- Combines commenting with another action, such as playing again, continuing to
-  the next level, or subscribing.
-
-Posting a score should be the player's clear, separate choice. Do not make a
-comment required to continue playing or unlock another feature.
+- Combines commenting with another action, such as **Play again**, **Continue**,
+  or **Subscribe**.
+- Requires a comment to keep playing or unlock a feature.
 
 ## What is acceptable
 
-For a generic score comment:
+For a score-only comment:
 
-- Show a clear action, such as **Comment my score**, after the player finishes.
+- Show a separate **Comment my score** or **Post comment** action.
 - Submit the comment only after the player selects that action.
-- Submit it on behalf of the player, not as the app account.
+- Submit it on behalf of the player with <code>runAs: 'USER'</code>.
 - Reply to one stickied comment on the game post.
 
-The player can choose to share a score without being prompted to add extra
-commentary. When the player can add a meaningful message of their own, a
-top-level comment is allowed. It still needs to follow the player's explicit
-action and be posted as the player.
+If the player adds their own message, the comment may be posted at the top
+level. If the optional field is blank, the comment is score-only and must be a
+reply to the pinned prompt. In either case, the player must choose to post it
+and it must be submitted on their behalf.
 
 ## How to fix it
 
-Keep the score action separate from game controls. A common rejected pattern is
-to post the score automatically from the app account as a top-level comment:
+Create one prompt comment per game post, then use it as the parent for score-only
+replies.
+
+#### Don’t
+
+Post a score automatically as the app account when the game ends:
 
 ~~~ts
 import { reddit } from '@devvit/web/server';
 
 async function onGameEnded(postId: string, score: number) {
-  // This handler runs automatically when the game ends.
   await reddit.submitComment({
     id: postId,
     text: 'Score: ' + score,
@@ -60,42 +64,65 @@ async function onGameEnded(postId: string, score: number) {
 }
 ~~~
 
-This posts without the player's explicit choice, uses the app account, and
-targets the game post instead of the stickied comment.
+This runs without the player's choice and creates a top-level comment from the
+app account.
 
-When the player selects **Comment my score**, use the ID of the stickied comment
-as the comment's parent and submit the comment with <code>runAs: 'USER'</code>.
+#### Do
+
+Create and pin one prompt comment on the game post:
 
 ~~~ts
 import { reddit } from '@devvit/web/server';
 
-async function onCommentMyScoreClick(
+const comment = await reddit.submitComment({
+  id: postId,
+  text: 'Reply here with your score after you finish the game.',
+  runAs: 'APP',
+});
+
+await comment.distinguish(true); // distinguish + sticky to the top of the thread
+~~~
+
+Use the returned <code>comment.id</code> as the parent ID for score-only replies.
+Call the following handler only after the player selects **Post comment**. When
+the player entered a message, post at the top level; when the field is blank,
+reply to the pinned prompt:
+
+~~~ts
+import { reddit } from '@devvit/web/server';
+
+async function onPostScoreClick(
+  postId: string,
   pinnedCommentId: string,
   score: number,
+  customMessage: string,
 ) {
+  const message = customMessage.trim();
+  const text = message
+    ? 'Score: ' + score + '\n\n' + message
+    : 'Score: ' + score;
+
   await reddit.submitComment({
-    id: pinnedCommentId,
-    text: 'Score: ' + score,
+    id: message ? postId : pinnedCommentId,
+    text,
     runAs: 'USER',
   });
 }
 ~~~
 
-Enable the <code>SUBMIT_COMMENT</code> user-action permission and follow the
-[User Actions requirements](../../capabilities/server/userActions#requirements).
-See the [submitComment API reference](../../api/redditapi/RedditClient/classes/RedditClient.md#submitcomment)
-for the comment options. For games, the [user-action guidance](../../capabilities/server/userActions#adding-user-actions-to-games)
-also covers clear end-of-game actions and score comments.
+Enable the <code>SUBMIT_COMMENT</code> permission. See the [User Actions
+requirements](../../capabilities/server/userActions#requirements) and [game
+score guidance](../../capabilities/server/userActions#adding-user-actions-to-games).
+For API details, see [submitComment](../../api/redditapi/RedditClient/classes/RedditClient.md#submitcomment)
+and [distinguish](../../api/redditapi/models/classes/Comment.md#distinguish).
 
 ## Review checklist
 
-Before submitting, play through the game and confirm:
+Before submitting, test both outcomes in a real post:
 
-- The score is not posted until the player explicitly chooses to comment.
-- The comment author is the player, not the app account.
-- A generic score is a reply to the one stickied comment.
-- The comment action is separate from **Play again**, **Continue**, and
-  **Subscribe**.
-- A player can finish and keep playing without commenting.
-- If top-level comments are supported, the player can add a meaningful message
-  of their own.
+- Submit with the optional field blank; the score should appear under the pinned
+  prompt as a reply.
+- Add a custom message and submit; the comment should appear at the top level
+  under the player's username.
+- Confirm the player can finish without commenting and the comment action is
+  separate from other game actions.

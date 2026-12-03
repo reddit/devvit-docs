@@ -165,6 +165,94 @@
   margin: 0 0 1rem;
 }
 
+.scoreComposer {
+  background: var(--demo-action-bg);
+  border: 1px solid var(--demo-border);
+  border-radius: 8px;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.scoreComposer h4 {
+  color: var(--demo-text);
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.scoreSummary {
+  color: var(--demo-muted);
+  margin: 0 0 0.8rem;
+}
+
+.scoreForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scoreTextarea {
+  background: var(--demo-post-bg);
+  border: 1px solid var(--demo-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--demo-text);
+  font: inherit;
+  line-height: 1.45;
+  min-height: 7rem;
+  padding: 0.75rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.scoreTextarea::placeholder {
+  color: var(--demo-muted);
+}
+
+.scoreTextarea:focus-visible {
+  border-color: #ff4500;
+  outline: 2px solid #ff4500;
+  outline-offset: 2px;
+}
+
+.scoreSubmit {
+  background: #ff4500;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  width: 100%;
+}
+
+.scoreSubmit:hover {
+  background: #d93a00;
+}
+
+.scoreSubmit:focus-visible {
+  outline: 2px solid var(--demo-text);
+  outline-offset: 2px;
+}
+
+.routeHint {
+  color: var(--demo-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0.75rem 0 0;
+}
+
+.srOnly {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .postActions,
 .commentActions {
   align-items: center;

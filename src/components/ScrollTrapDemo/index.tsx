@@ -48,15 +48,15 @@ const examples: Array<{
 }> = [
   {
     id: "internalScroll",
-    label: "Internal scroll trap",
+    label: "Internal Scroll Trap",
   },
   {
     id: "gestureLock",
-    label: "No scrollbar trap",
+    label: "No Scrollbar Trap",
   },
   {
     id: "fixed",
-    label: "Feed stays scrollable",
+    label: "Feed Stays Scrollable",
   },
 ];
 
