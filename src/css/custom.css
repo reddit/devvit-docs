@@ -340,6 +340,11 @@ div.themed-col:hover {
 }
 
 /* FAQ accordion styling */
+.faq-page > span[id]:empty {
+  display: block;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}
+
 .faq-page details.alert.alert--info {
   --ifm-alert-background-color: transparent;
   --ifm-alert-background-color-highlight: transparent;
