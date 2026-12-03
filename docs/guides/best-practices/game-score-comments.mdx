@@ -1,0 +1,101 @@
+import GameScoreCommentDemo from "@site/src/components/GameScoreCommentDemo";
+
+# Commenting Game Scores
+
+Give players a clear choice when they want to share a score. For generic score
+comments written by the app, post as the player in reply to one stickied comment
+on the game post. This keeps repetitive score updates together and makes each
+comment easier for its author to report or delete.
+
+## Score comment examples
+
+Switch between the examples to compare a rejected pattern with the recommended
+comment thread.
+
+<GameScoreCommentDemo />
+
+## What gets rejected
+
+A score-comment flow will be rejected when it:
+
+- Posts a comment automatically when a game starts, ends, or reaches a score.
+- Posts from the app account instead of the logged-in player.
+- Adds a generic score as a top-level comment instead of replying to the single
+  stickied comment.
+- Combines commenting with another action, such as playing again, continuing to
+  the next level, or subscribing.
+
+Posting a score should be the player's clear, separate choice. Do not make a
+comment required to continue playing or unlock another feature.
+
+## What is acceptable
+
+For a generic score comment:
+
+- Show a clear action, such as **Comment my score**, after the player finishes.
+- Submit the comment only after the player selects that action.
+- Submit it on behalf of the player, not as the app account.
+- Reply to one stickied comment on the game post.
+
+The player can choose to share a score without being prompted to add extra
+commentary. When the player can add a meaningful message of their own, a
+top-level comment is allowed. It still needs to follow the player's explicit
+action and be posted as the player.
+
+## How to fix it
+
+Keep the score action separate from game controls. A common rejected pattern is
+to post the score automatically from the app account as a top-level comment:
+
+~~~ts
+import { reddit } from '@devvit/web/server';
+
+async function onGameEnded(postId: string, score: number) {
+  // This handler runs automatically when the game ends.
+  await reddit.submitComment({
+    id: postId,
+    text: 'Score: ' + score,
+    runAs: 'APP',
+  });
+}
+~~~
+
+This posts without the player's explicit choice, uses the app account, and
+targets the game post instead of the stickied comment.
+
+When the player selects **Comment my score**, use the ID of the stickied comment
+as the comment's parent and submit the comment with <code>runAs: 'USER'</code>.
+
+~~~ts
+import { reddit } from '@devvit/web/server';
+
+async function onCommentMyScoreClick(
+  pinnedCommentId: string,
+  score: number,
+) {
+  await reddit.submitComment({
+    id: pinnedCommentId,
+    text: 'Score: ' + score,
+    runAs: 'USER',
+  });
+}
+~~~
+
+Enable the <code>SUBMIT_COMMENT</code> user-action permission and follow the
+[User Actions requirements](../../capabilities/server/userActions#requirements).
+See the [submitComment API reference](../../api/redditapi/RedditClient/classes/RedditClient.md#submitcomment)
+for the comment options. For games, the [user-action guidance](../../capabilities/server/userActions#adding-user-actions-to-games)
+also covers clear end-of-game actions and score comments.
+
+## Review checklist
+
+Before submitting, play through the game and confirm:
+
+- The score is not posted until the player explicitly chooses to comment.
+- The comment author is the player, not the app account.
+- A generic score is a reply to the one stickied comment.
+- The comment action is separate from **Play again**, **Continue**, and
+  **Subscribe**.
+- A player can finish and keep playing without commenting.
+- If top-level comments are supported, the player can add a meaningful message
+  of their own.

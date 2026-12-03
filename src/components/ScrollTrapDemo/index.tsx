@@ -192,9 +192,7 @@ function MobileExample({ activeExample }: { activeExample: Example }) {
 
   return (
     <article className={`${styles.post} ${styles.mobilePost}`}>
-      <PostMeta name="sample-scroll-trap-app" time="11 hr. ago" avatar="S" />
-      <h3 className={styles.postTitle}>Daily Game #116</h3>
-      <span className={styles.flair}>Daily Game</span>
+      <PostHeader />
 
       <div
         className={`${styles.mobileAppSurface} ${
@@ -243,59 +241,45 @@ function MobileExample({ activeExample }: { activeExample: Example }) {
 function MockPost({ children }: { children: React.ReactNode }) {
   return (
     <article className={styles.post}>
-      <PostMeta name="sample-scroll-trap-app" time="11 hr. ago" avatar="S" />
-      <h3 className={styles.postTitle}>Daily Game #116</h3>
-      <span className={styles.flair}>Daily Game</span>
+      <PostHeader />
       {children}
       <PostFooter votes="42" comments="18" />
     </article>
   );
 }
 
-function PostMeta({
-  avatar,
-  name,
-  time,
-}: {
-  avatar: string;
-  name: string;
-  time: string;
-}) {
+function PostHeader() {
   return (
-    <div className={styles.postMeta}>
-      <span className={styles.avatar}>{avatar}</span>
-      <strong>{name}</strong>
-      <span className={styles.appBadge}>App</span>
-      <span>{time}</span>
-      <span className={styles.moreButton}>...</span>
-    </div>
+    <>
+      <div className={styles.postMeta}>
+        <span aria-hidden="true" className={styles.avatar}>
+          r/
+        </span>
+        <strong>dailygame</strong>
+        <span>·</span>
+        <span>Posted by sample-scroll-trap-app</span>
+        <span className={styles.appBadge}>App</span>
+        <span>·</span>
+        <span>11 hr. ago</span>
+        <span aria-hidden="true" className={styles.moreButton}>
+          ···
+        </span>
+      </div>
+      <h3 className={styles.postTitle}>Daily Game #116</h3>
+      <p className={styles.postBody}>
+        Play a quick game right in the feed. Scroll down to keep browsing.
+      </p>
+    </>
   );
 }
 
 function PostFooter({ comments, votes }: { comments: string; votes: string }) {
   return (
-    <div className={styles.postFooter}>
-      <span className={styles.privacyLink}>
-        <span className={`${styles.icon} ${styles.infoIcon}`} />
-        Privacy
-      </span>
+    <div aria-hidden="true" className={styles.postFooter}>
       <div className={styles.footerActions}>
-        <span className={styles.votePill}>
-          <span className={`${styles.icon} ${styles.upvoteIcon}`} />
-          {votes}
-          <span className={`${styles.icon} ${styles.downvoteIcon}`} />
-        </span>
-        <span className={styles.actionPill}>
-          <span className={`${styles.icon} ${styles.commentIcon}`} />
-          {comments}
-        </span>
-        <span className={styles.actionPill}>
-          <span className={`${styles.icon} ${styles.refreshIcon}`} />
-        </span>
-        <span className={styles.actionPill}>
-          <span className={`${styles.icon} ${styles.shareIcon}`} />
-          Share
-        </span>
+        <span className={styles.votePill}>↑ &nbsp;{votes}&nbsp; ↓</span>
+        <span className={styles.actionPill}>◯ &nbsp;{comments} comments</span>
+        <span className={styles.actionPill}>↗ &nbsp;Share</span>
       </div>
     </div>
   );

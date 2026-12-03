@@ -314,6 +314,7 @@ const sidebars: SidebarsConfig = {
       items: [
         "guides/best-practices/community_games",
         "guides/best-practices/scroll-traps",
+        "guides/best-practices/game-score-comments",
         "guides/best-practices/mod_resources",
         "capabilities/server/text_fallback",
       ],
