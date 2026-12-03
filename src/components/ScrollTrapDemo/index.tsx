@@ -391,10 +391,6 @@ function FixedApp() {
 function AppToolbar({ status }: { status: "Rejected" | "Acceptable" }) {
   return (
     <div className={styles.appToolbar}>
-      <div>
-        <span className={styles.iconButton}>r/</span>
-        <span className={styles.iconButton}>?</span>
-      </div>
       <span
         className={
           status === "Rejected" ? styles.rejectedPill : styles.acceptablePill

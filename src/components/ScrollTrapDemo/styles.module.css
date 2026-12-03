@@ -27,10 +27,12 @@
 }
 
 .tabs {
+  align-items: flex-start;
   background: transparent;
   border-bottom: 1px solid var(--demo-border);
   display: flex;
   gap: 0.75rem;
+  justify-content: flex-start;
   overflow-x: auto;
   padding: 1rem;
 }
@@ -174,7 +176,7 @@
 .appToolbar {
   align-items: center;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .appBody {
@@ -182,19 +184,6 @@
   display: flex;
   flex: 1;
   padding: 2rem 1rem 1rem;
-}
-
-.iconButton {
-  align-items: center;
-  background: #ffffff;
-  border: 3px solid #111111;
-  border-radius: 999px;
-  display: inline-flex;
-  font-weight: 800;
-  height: 2.3rem;
-  justify-content: center;
-  margin-right: 0.45rem;
-  width: 2.3rem;
 }
 
 .rejectedPill,

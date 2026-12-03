@@ -5,8 +5,8 @@ import styles from "./styles.module.css";
 type Example = "incorrect" | "recommended" | "optional";
 
 const examples: Array<{ id: Example; label: string }> = [
-  { id: "incorrect", label: "Incorrect: Top-Level App Comment" },
-  { id: "recommended", label: "Recommended: Score-Only Reply" },
+  { id: "incorrect", label: "Top-Level App Comment" },
+  { id: "recommended", label: "Pinned Comment Reply" },
   { id: "optional", label: "Optional Player Comment" },
 ];
 
@@ -76,66 +76,31 @@ export default function GameScoreCommentDemo(): React.ReactElement {
           {isIncorrect
             ? "The app account posts a generic score as a top-level comment."
             : isOptional
-              ? "Add a message to post at the top level, or leave it blank to reply under the pinned prompt."
-              : "The player chooses to reply to the pinned prompt."}
+              ? "Recommended: add a message to post at the top level, or leave it blank to reply under the pinned prompt."
+              : "Recommended: the player chooses to reply to the pinned prompt."}
         </p>
 
-        <article className={styles.post}>
-          <div className={styles.communityMeta}>
-            <span aria-hidden="true" className={styles.communityIcon}>
-              r/
-            </span>
-            <strong>dailywordgame</strong>
-            <span className={styles.dot}>·</span>
-            <span>Posted by daily-word-game</span>
-            <span className={styles.appBadge}>App</span>
-            <span className={styles.dot}>·</span>
-            <span>1 hr. ago</span>
-          </div>
+        {isOptional ? (
+          <ScoreApp
+            message={optionalMessage}
+            onMessageChange={handleMessageChange}
+            onPostComment={handlePostComment}
+            routeHint={routeHint}
+          />
+        ) : null}
 
-          <h3 className={styles.postTitle}>Daily Word Puzzle #42</h3>
-          <p className={styles.postBody}>
-            Can you solve today&apos;s puzzle? Open the game to play.
-          </p>
-
-          {isOptional ? (
-            <div className={styles.scoreComposer}>
-              <h4>Comment your score</h4>
-              <p className={styles.scoreSummary}>
-                Your score: 7/10 · Solved in 22 seconds
-              </p>
-              <form className={styles.scoreForm} onSubmit={handlePostComment}>
-                <label className={styles.srOnly} htmlFor="score-comment-input">
-                  Add a message (optional)
-                </label>
-                <textarea
-                  aria-label="Add a message (optional)"
-                  className={styles.scoreTextarea}
-                  id="score-comment-input"
-                  onChange={(event) => handleMessageChange(event.target.value)}
-                  placeholder="Add a message (optional)"
-                  rows={3}
-                  value={optionalMessage}
-                />
-                <button className={styles.scoreSubmit} type="submit">
-                  Post comment
-                </button>
-              </form>
-              <p aria-live="polite" className={styles.routeHint}>
-                {routeHint}
-              </p>
-            </div>
+        <article
+          className={
+            isOptional
+              ? styles.commentsCard
+              : `${styles.commentsCard} ${isIncorrect ? styles.rejectedSurface : styles.acceptableSurface}`
+          }
+        >
+          {!isOptional ? (
+            <StatusToolbar status={isIncorrect ? "Rejected" : "Acceptable"} />
           ) : null}
-
-          <div aria-hidden="true" className={styles.postActions}>
-            <span>↑ &nbsp;128&nbsp; ↓</span>
-            <span>◯ &nbsp;24 comments</span>
-            <span>↗ &nbsp;Share</span>
-          </div>
-
           <div className={styles.commentsHeader}>
             <strong>Comments</strong>
-            <span>Sort by: Best⌄</span>
           </div>
 
           {isIncorrect ? (
@@ -165,6 +130,70 @@ export default function GameScoreCommentDemo(): React.ReactElement {
         </article>
       </div>
     </section>
+  );
+}
+
+function ScoreApp({
+  message,
+  onMessageChange,
+  onPostComment,
+  routeHint,
+}: {
+  message: string;
+  onMessageChange: (value: string) => void;
+  onPostComment: (event: React.FormEvent<HTMLFormElement>) => void;
+  routeHint: string;
+}) {
+  return (
+    <div
+      aria-label="Game score comment form"
+      className={`${styles.scoreApp} ${styles.acceptableSurface}`}
+      role="region"
+    >
+      <StatusToolbar status="Acceptable" />
+      <div className={styles.appBody}>
+        <div className={styles.centerPanel}>
+          <h4>Comment your score</h4>
+          <p className={styles.scoreSummary}>
+            Your score: 7/10 · Solved in 22 seconds
+          </p>
+          <form className={styles.scoreForm} onSubmit={onPostComment}>
+            <label className={styles.srOnly} htmlFor="score-comment-input">
+              Add a message (optional)
+            </label>
+            <textarea
+              aria-label="Add a message (optional)"
+              className={styles.scoreTextarea}
+              id="score-comment-input"
+              onChange={(event) => onMessageChange(event.target.value)}
+              placeholder="Add a message (optional)"
+              rows={3}
+              value={message}
+            />
+            <button className={styles.scoreSubmit} type="submit">
+              Post comment
+            </button>
+          </form>
+          <p aria-live="polite" className={styles.routeHint}>
+            {routeHint}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatusToolbar({ status }: { status: "Rejected" | "Acceptable" }) {
+  return (
+    <div className={styles.appToolbar}>
+      <span
+        className={
+          status === "Rejected" ? styles.rejectedPill : styles.acceptablePill
+        }
+      >
+        {status}
+      </span>
+    </div>
   );
 }
 

@@ -4,6 +4,8 @@
   --demo-muted: #57646b;
   --demo-post-bg: #ffffff;
   --demo-shell-bg: #f6f7f8;
+  --demo-tab-bg: #ffffff;
+  --demo-tab-border: #c8ced2;
   --demo-text: #1a1a1b;
 
   background: var(--demo-shell-bg);
@@ -19,21 +21,26 @@
   --demo-muted: #c7d0d4;
   --demo-post-bg: #0b1416;
   --demo-shell-bg: #071012;
+  --demo-tab-bg: #071012;
+  --demo-tab-border: #405056;
   --demo-text: #f2f5f6;
 }
 
 .tabs {
+  align-items: flex-start;
+  background: transparent;
   border-bottom: 1px solid var(--demo-border);
   display: flex;
   gap: 0.75rem;
+  justify-content: flex-start;
   overflow-x: auto;
   padding: 1rem;
 }
 
 .tab,
 .activeTab {
-  background: var(--demo-post-bg);
-  border: 1px solid var(--demo-border);
+  background: var(--demo-tab-bg);
+  border: 1px solid var(--demo-tab-border);
   border-radius: 8px;
   color: var(--demo-text);
   cursor: pointer;
@@ -56,6 +63,14 @@
   color: var(--demo-text);
 }
 
+.rejectedSurface {
+  outline: 3px solid #ff4500;
+}
+
+.acceptableSurface {
+  outline: 3px solid #168a5b;
+}
+
 .tab:focus-visible,
 .activeTab:focus-visible {
   outline: 2px solid #ff4500;
@@ -73,59 +88,42 @@
   max-width: 740px;
 }
 
-.post {
+.commentsCard {
   background: var(--demo-post-bg);
   border: 1px solid var(--demo-border);
   border-radius: 8px;
   color: var(--demo-text);
   margin: 0 auto;
   max-width: 740px;
-  padding: 1rem;
+  padding: 0.35rem 1rem 1rem;
 }
 
-.communityMeta,
 .commentMeta {
   align-items: center;
   color: var(--demo-muted);
   display: flex;
   flex-wrap: wrap;
+  font-size: 0.85rem;
   gap: 0.35rem;
   line-height: 1.4;
 }
 
-.communityMeta {
-  font-size: 0.85rem;
-  margin-bottom: 0.9rem;
-}
-
-.communityMeta strong,
 .commentMeta strong {
   color: var(--demo-text);
 }
 
-.communityIcon,
 .commentAvatar {
   align-items: center;
-  background: #ff4500;
+  background: #57646b;
+  border: 2px solid var(--demo-post-bg);
   border-radius: 999px;
   color: #ffffff;
   display: inline-flex;
   flex: 0 0 auto;
   font-size: 0.7rem;
   font-weight: 800;
-  height: 1.65rem;
-  justify-content: center;
-  width: 1.65rem;
-}
-
-.communityIcon {
-  background: #263438;
-}
-
-.commentAvatar {
-  background: #57646b;
-  border: 2px solid var(--demo-post-bg);
   height: 1.85rem;
+  justify-content: center;
   width: 1.85rem;
 }
 
@@ -154,34 +152,66 @@
   color: var(--demo-muted);
 }
 
-.postTitle {
-  color: var(--demo-text);
-  font-size: 1.35rem;
-  margin: 0 0 0.55rem;
-}
-
-.postBody {
-  color: var(--demo-text);
-  margin: 0 0 1rem;
-}
-
-.scoreComposer {
-  background: var(--demo-action-bg);
-  border: 1px solid var(--demo-border);
-  border-radius: 8px;
-  margin: 1rem 0;
+.scoreApp {
+  background: #ffffff;
+  border-radius: 16px;
+  color: #111111;
+  margin: 0 auto 1rem;
+  max-width: 740px;
   padding: 1rem;
 }
 
-.scoreComposer h4 {
-  color: var(--demo-text);
-  font-size: 1.05rem;
-  margin: 0 0 0.35rem;
+.appToolbar {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rejectedPill,
+.acceptablePill {
+  border: 2px solid #111111;
+  border-radius: 999px;
+  color: #111111;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.rejectedPill {
+  background: #ffd1c2;
+}
+
+.acceptablePill {
+  background: #caf4d0;
+}
+
+.appBody {
+  align-items: center;
+  display: flex;
+  padding: 0.25rem;
+}
+
+.centerPanel {
+  background: #ffffff;
+  border: 1px solid #d7dde1;
+  border-radius: 12px;
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.centerPanel h4 {
+  color: #111111;
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
 }
 
 .scoreSummary {
-  color: var(--demo-muted);
-  margin: 0 0 0.8rem;
+  color: #343a3d;
+  margin: 0 0 0.85rem;
 }
 
 .scoreForm {
@@ -191,21 +221,22 @@
 }
 
 .scoreTextarea {
-  background: var(--demo-post-bg);
-  border: 1px solid var(--demo-border);
+  background: #ffffff;
+  border: 1px solid #bfc8ce;
   border-radius: 8px;
   box-sizing: border-box;
-  color: var(--demo-text);
+  color: #1a1a1b;
   font: inherit;
   line-height: 1.45;
-  min-height: 7rem;
+  min-height: 6rem;
   padding: 0.75rem;
   resize: vertical;
+  text-align: left;
   width: 100%;
 }
 
 .scoreTextarea::placeholder {
-  color: var(--demo-muted);
+  color: #57646b;
 }
 
 .scoreTextarea:focus-visible {
@@ -232,12 +263,12 @@
 }
 
 .scoreSubmit:focus-visible {
-  outline: 2px solid var(--demo-text);
+  outline: 2px solid #111111;
   outline-offset: 2px;
 }
 
 .routeHint {
-  color: var(--demo-muted);
+  color: #57646b;
   font-size: 0.85rem;
   line-height: 1.4;
   margin: 0.75rem 0 0;
@@ -253,45 +284,15 @@
   width: 1px;
 }
 
-.postActions,
-.commentActions {
-  align-items: center;
-  color: var(--demo-muted);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-  font-weight: 700;
-  gap: 0.6rem;
-}
-
-.postActions span,
-.commentActions span {
-  background: var(--demo-action-bg);
-  border-radius: 999px;
-  padding: 0.4rem 0.7rem;
-}
-
 .commentsHeader {
-  align-items: center;
-  border-top: 1px solid var(--demo-border);
+  border-bottom: 1px solid var(--demo-border);
   color: var(--demo-text);
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
-  padding: 1rem 0 0.8rem;
-}
-
-.commentsHeader span {
-  color: var(--demo-muted);
-  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+  padding: 0.7rem 0 0.85rem;
 }
 
 .comment {
   padding: 0.35rem 0;
-}
-
-.commentMeta {
-  font-size: 0.85rem;
 }
 
 .commentBody {
@@ -301,11 +302,19 @@
 }
 
 .commentActions {
+  align-items: center;
+  color: var(--demo-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.6rem;
   margin-left: 2.2rem;
 }
 
 .commentActions span {
   background: transparent;
+  border-radius: 999px;
   padding: 0.25rem 0.35rem;
 }
 
@@ -331,7 +340,20 @@
     padding: 0.75rem;
   }
 
-  .post {
-    padding: 0.8rem;
+  .scoreApp {
+    border-radius: 12px;
+    padding: 0.25rem;
+  }
+
+  .appBody {
+    padding: 0.9rem 0 0.1rem;
+  }
+
+  .centerPanel {
+    padding: 0.85rem;
+  }
+
+  .commentsCard {
+    padding: 0.25rem 0.8rem 0.8rem;
   }
 }
