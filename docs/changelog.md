@@ -9,6 +9,24 @@ To use the latest version of Devvit:
 
 **Please note**: you may see features available across Devvit packages that are not documented or noted in our changelog. These are experimental features that are not stable and are subject to change, or removal, from the platform. Please use caution when testing or implementing experimental features.
 
+## Release 0.15.07: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide
+
+**Release Date: December 7, 2026**
+
+**Redis Storage Metrics are Here!**
+
+This release adds [Redis storage metrics](https://developers.reddit.com/docs/guides/best-practices/redis-storage-metrics) to your Performance Dashboard. Now you can track storage growth by installation, spot capacity pressure sooner, and make scaling decisions with a clear picture of how your app is using Redis.
+
+**App Bundle Size Validation**
+
+Now you’ll get early validation for the 32 MB app bundle size limit, helping you catch oversized bundles before they cause runtime failures. If your bundle exceeds the limit, Devvit now provides a detailed error message that includes your bundle size, a breakdown of its largest components, and actionable recommendations for reducing its size.
+
+**New Guide: Commenting Game Scores**
+
+A new [best practices guide](https://developers.reddit.com/docs/guides/best-practices/game-score-comments) will help you build game score-sharing experiences that encourage player engagement without cluttering community conversations.
+
+This guide covers how to make score sharing an explicit player choice, organize score-only comments in a pinned thread, and allow players to add their own commentary. It also includes interactive examples, code samples, and a pre-submission checklist to help you meet app review requirements.
+
 ## Release 0.15.6: Faster App Load Times
 
 **Release Date: November 23, 2026**
