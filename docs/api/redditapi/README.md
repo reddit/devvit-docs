@@ -1,8 +1,8 @@
-**@devvit/reddit v0.15.7-dev**
+**@devvit/reddit v0.15.8-dev**
 
 ***
 
-# @devvit/reddit v0.15.7-dev
+# @devvit/reddit v0.15.8-dev
 
 ## Modules
 
