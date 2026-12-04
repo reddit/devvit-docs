@@ -161,7 +161,8 @@ const sidebars: SidebarsConfig = {
         "capabilities/analytics/devvit-journeys",
         "capabilities/analytics/journeys-dashboard",
         "capabilities/analytics/journeys-receipts",
-        "capabilities/analytics/pn-analytics"
+        "capabilities/analytics/pn-analytics",
+        "capabilities/analytics/redis-storage-metrics"
        ],
     },
     {

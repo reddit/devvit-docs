@@ -9,6 +9,24 @@ To use the latest version of Devvit:
 
 **Please note**: you may see features available across Devvit packages that are not documented or noted in our changelog. These are experimental features that are not stable and are subject to change, or removal, from the platform. Please use caution when testing or implementing experimental features.
 
+## Release 0.15.07: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide
+
+**Release Date: December 7, 2026**
+
+**Redis Storage Metrics are Here!**
+
+This release adds [Redis storage metrics](https://developers.reddit.com/docs/guides/best-practices/redis-storage-metrics) to your Performance Dashboard. Now you can track storage growth by installation, spot capacity pressure sooner, and make scaling decisions with a clear picture of how your app is using Redis.
+
+**App Bundle Size Validation**
+
+Now you’ll get early validation for the 32 MB app bundle size limit, helping you catch oversized bundles before they cause runtime failures. If your bundle exceeds the limit, Devvit now provides a detailed error message that includes your bundle size, a breakdown of its largest components, and actionable recommendations for reducing its size.
+
+**New Guide: Commenting Game Scores**
+
+A new [best practices guide](https://developers.reddit.com/docs/guides/best-practices/game-score-comments) will help you build game score-sharing experiences that encourage player engagement without cluttering community conversations.
+
+This guide covers how to make score sharing an explicit player choice, organize score-only comments in a pinned thread, and allow players to add their own commentary. It also includes interactive examples, code samples, and a pre-submission checklist to help you meet app review requirements.
+
 ## Release 0.15.6: Faster App Load Times
 
 **Release Date: November 23, 2026**
@@ -19,7 +37,7 @@ We've made behind-the-scenes improvements to reduce client load times, which hel
 
 **Release Date: November 16, 2026**   
 
-**Direct Launch is here!**  
+**Direct Launch is here!**
 
 Make it easier for players to jump straight into your game with [Direct Launch](https://developers.reddit.com/docs/capabilities/server/launch_screen_and_entry_points/direct-launch-games). Games can now open directly in expanded mode when launched from supported discovery surfaces, including Daily Games, Featured, Play Again, and Category placements. This is currently supported for iOS and Android, with web support coming soon!  
 
@@ -33,7 +51,7 @@ Get a clearer picture of how players move through your app with the new [Progres
 
 Added a new Fix mod permissions button in the Developer Portal's App Permissions section. You can now restore an app account's moderator permissions directly from the Portal if they become misconfigured.
 
-**CLI Requirement Update**. 
+**CLI Requirement Update**
 
 New app versions must now be uploaded using Devvit CLI 0.13.9 or later. Upgrade your CLI before publishing a new version of your app.
 
