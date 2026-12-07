@@ -9,7 +9,7 @@ To use the latest version of Devvit:
 
 **Please note**: you may see features available across Devvit packages that are not documented or noted in our changelog. These are experimental features that are not stable and are subject to change, or removal, from the platform. Please use caution when testing or implementing experimental features.
 
-## Release 0.15.07: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide
+## Release 0.15.7: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide
 
 **Release Date: December 7, 2026**
 
