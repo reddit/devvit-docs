@@ -1,10 +1,13 @@
-[**@devvit/public-api v0.15.8-dev**](../README.md)
+[**@devvit/public-api v0.15.9-dev**](../README.md)
 
 ***
 
 # Type Alias: SubmitLinkOptions
 
-> **SubmitLinkOptions** = [`CommonSubmitPostOptions`](CommonSubmitPostOptions.md) & `object`
+> **SubmitLinkOptions** = [`CommonSubmitPostOptions`](CommonSubmitPostOptions.md) & `object` & (\{ `richtext?`: `never`; `text?`: `string`; \} \| \{ `richtext?`: `object` \| [`RichTextBuilder`](../classes/RichTextBuilder.md); `text?`: `never`; \})
+
+Options for a link post. A link post may optionally include a body as
+Markdown `text` or `richtext`, but not both.
 
 ## Type Declaration
 
