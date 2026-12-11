@@ -1,4 +1,4 @@
-[**@devvit/reddit v0.15.8-dev**](../../README.md)
+[**@devvit/reddit v0.15.9-dev**](../../README.md)
 
 ***
 
@@ -3407,7 +3407,7 @@ Submits a new post to a subreddit.
 
 `Promise`\<[`Post`](../../models/classes/Post.md)\>
 
-#### Example
+#### Examples
 
 ```ts
 const post = await reddit.submitPost({
@@ -3419,6 +3419,17 @@ const post = await reddit.submitPost({
     })
     .codeBlock({}, (cb) => cb.rawText('This post was created via the Devvit API'))
     .build()
+});
+```
+
+**Link post with an optional Markdown body.**
+
+```ts
+const post = await reddit.submitPost({
+  subredditName: 'devvit',
+  title: 'Hello World',
+  url: 'https://developers.reddit.com',
+  text: 'Some **Markdown** describing the link.',
 });
 ```
 
