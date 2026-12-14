@@ -9,6 +9,18 @@ To use the latest version of Devvit:
 
 **Please note**: you may see features available across Devvit packages that are not documented or noted in our changelog. These are experimental features that are not stable and are subject to change, or removal, from the platform. Please use caution when testing or implementing experimental features.
 
+# Release 0.15.8: Navigation & Engagement Analytics Improvements. 
+
+**Release Date: December 14, 2026**. 
+
+**More Flexible Post Navigation**
+
+The `navigateToPost()` API now supports a custom `title` and allows you to specify a `path` for custom posts, giving you more control over the navigation experience within your app.
+
+**Enhanced Engagement Analytics**
+
+We've updated the engagement analytics graphs with a new time range selector. You can now view and download engagement data for 7-, 30-, 60-, or 90-day periods, making it easier to track engagement trends, measure the impact of app updates, and understand how users interact with your app over time.
+
 ## Release 0.15.7: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide
 
 **Release Date: December 7, 2026**

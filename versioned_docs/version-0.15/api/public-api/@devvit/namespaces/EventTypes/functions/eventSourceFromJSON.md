@@ -1,4 +1,4 @@
-[**@devvit/public-api v0.15.7-dev**](../../../../README.md)
+[**@devvit/public-api v0.15.8-dev**](../../../../README.md)
 
 ***
 

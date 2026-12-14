@@ -1,8 +1,8 @@
-**@devvit/public-api v0.15.7-dev**
+**@devvit/public-api v0.15.8-dev**
 
 ***
 
-# @devvit/public-api v0.15.7-dev
+# @devvit/public-api v0.15.8-dev
 
 ## Namespaces
 
