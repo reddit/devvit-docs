@@ -1,8 +1,8 @@
-**@devvit/public-api v0.15.9-dev**
+**@devvit/public-api v0.15.10-dev**
 
 ***
 
-# @devvit/public-api v0.15.9-dev
+# @devvit/public-api v0.15.10-dev
 
 ## Namespaces
 
@@ -127,6 +127,7 @@
 - [CommonFlair](type-aliases/CommonFlair.md)
 - [CommonSubmitPostOptions](type-aliases/CommonSubmitPostOptions.md)
 - [CommunityNameFormat](type-aliases/CommunityNameFormat.md)
+- [CommunityStatus](type-aliases/CommunityStatus.md)
 - [Configuration](type-aliases/Configuration.md)
 - [Context](type-aliases/Context.md)
 - [ContextAPIClients](type-aliases/ContextAPIClients.md)
@@ -332,6 +333,7 @@
 - [SelectField](type-aliases/SelectField.md)
 - [SendPrivateMessageAsSubredditOptions](type-aliases/SendPrivateMessageAsSubredditOptions.md)
 - [SendPrivateMessageOptions](type-aliases/SendPrivateMessageOptions.md)
+- [SetCommunityStatusOptions](type-aliases/SetCommunityStatusOptions.md)
 - [SetCustomPostTextFallbackOptions](type-aliases/SetCustomPostTextFallbackOptions.md)
 - [SetFlairOptions](type-aliases/SetFlairOptions.md)
 - [SetOptions](type-aliases/SetOptions.md)
