@@ -1,4 +1,4 @@
-[**@devvit/reddit v0.15.8-dev**](../../README.md)
+[**@devvit/reddit v0.15.9-dev**](../../README.md)
 
 ***
 
@@ -388,6 +388,27 @@ The new removal reason ID.
 
 ***
 
+<a id="clearcommunitystatus"></a>
+
+### clearCommunityStatus()
+
+> **clearCommunityStatus**(): `Promise`\<`void`\>
+
+Clears this subreddit's community status. If no status is set, this is a
+no-op.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Example
+
+```ts
+await subreddit.clearCommunityStatus();
+```
+
+***
+
 <a id="createpostflairtemplate"></a>
 
 ### createPostFlairTemplate()
@@ -565,6 +586,27 @@ const subreddit = await reddit.getSubredditByName('askReddit');
 const listing = subreddit.getCommentsAndPostsByIds(['t3_abc123', 't1_xyz123']);
 const items = await listing.all();
 console.log(items) // [Post, Comment]
+```
+
+***
+
+<a id="getcommunitystatus"></a>
+
+### getCommunityStatus()
+
+> **getCommunityStatus**(): `Promise`\<[`CommunityStatus`](../type-aliases/CommunityStatus.md) \| `undefined`\>
+
+Returns this subreddit's community status, or undefined if none is set or
+it has expired.
+
+#### Returns
+
+`Promise`\<[`CommunityStatus`](../type-aliases/CommunityStatus.md) \| `undefined`\>
+
+#### Example
+
+```ts
+const status = await subreddit.getCommunityStatus();
 ```
 
 ***
@@ -1395,6 +1437,36 @@ Search for posts in this subreddit.
 
 ***
 
+<a id="setcommunitystatus"></a>
+
+### setCommunityStatus()
+
+> **setCommunityStatus**(`options`): `Promise`\<`void`\>
+
+Sets this subreddit's community status, replacing any existing status.
+
+#### Parameters
+
+##### options
+
+`Readonly`\<[`SetCommunityStatusOptions`](../type-aliases/SetCommunityStatusOptions.md)\>
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Example
+
+```ts
+await subreddit.setCommunityStatus({
+  emojiName: 'snoo_smile',
+  text: 'Game day thread is live',
+  expiresAt: new Date(Date.now() + 3 * 60 * 60 * 1000),
+});
+```
+
+***
+
 <a id="setmoderatorpermissions"></a>
 
 ### setModeratorPermissions()
@@ -1555,9 +1627,8 @@ Update a removal reason's title and message in this subreddit.
 
 > **updateSettings**(`options`): `Promise`\<`void`\>
 
-Updates subreddit settings via the SiteAdmin API. Current settings are used as the base;
-only fields specified in `options` are changed. In order to reset a field to its default value,
-pass the default value as the option value.
+Updates subreddit settings. Only the settings specified in `options` are changed; every other
+setting keeps its current value.
 
 #### Parameters
 
@@ -1565,7 +1636,7 @@ pass the default value as the option value.
 
 [`SubredditSettingsOptions`](../type-aliases/SubredditSettingsOptions.md)
 
-Optional settings to apply. Omitted fields are left unchanged.
+Settings to change. Omitted fields are left unchanged.
 
 #### Returns
 
@@ -1575,8 +1646,8 @@ Optional settings to apply. Omitted fields are left unchanged.
 
 ```ts
 const subreddit = await reddit.getSubredditByName('mysubreddit');
-await subreddit.setSettings({ restrictPosting: true, allowImages: false });
-await subreddit.setSettings({ type: 'restricted', title: 'New Title', description: 'Sidebar text' });
+await subreddit.updateSettings({ restrictPosting: true, allowImages: false });
+await subreddit.updateSettings({ type: 'restricted', title: 'New Title', description: 'Sidebar text' });
 ```
 
 ***

@@ -1,10 +1,10 @@
-[**@devvit/reddit v0.15.9-dev**](../../README.md)
+[**@devvit/reddit v0.15.10-dev**](../../README.md)
 
 ***
 
 # Type Alias: SubredditSettingsOptions
 
-> **SubredditSettingsOptions** = `Partial`\<[`SubredditSettings`](SubredditSettings.md)\> & `object`
+> **SubredditSettingsOptions** = `Partial`\<`UpdatableSettings`\> & `object`
 
 Optional overrides for subreddit settings. Only provided fields are applied;
 the rest remain unchanged when calling [Subreddit.updateSettings](../classes/Subreddit.md#updatesettings).
