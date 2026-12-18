@@ -47,7 +47,7 @@ This command starts a local development server and opens up a browser window. Mo
 
 ### Share the Devvit AI Helper
 
-Use [https://developers.reddit.com/docs/?ask=1](https://developers.reddit.com/docs/?ask=1) to open the Kapa widget directly. Visitors can also open the helper with the **Ask AI** widget in the bottom-right corner of any docs page.
+Use [https://developers.reddit.com/docs/?ask=1](https://developers.reddit.com/docs/?ask=1) to open the Kapa assistant in the sidebar. Visitors can also open it with **Ask AI** beside search or choose a suggested question below the search results.
 
 To prefill a question, add a URL-encoded `question` parameter, for example:
 

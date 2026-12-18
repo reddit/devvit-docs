@@ -1,0 +1,105 @@
+.searchControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.searchControls :global(.navbar__search) {
+  box-sizing: border-box;
+  flex: 0 0 12.5rem;
+  width: 12.5rem;
+  margin-left: 0;
+}
+
+.searchControls :global(.navbar__search) :global([class*="dropdownMenu"]) {
+  left: 0 !important;
+  right: auto !important;
+  width: min(var(--search-local-modal-width, 560px), calc(100vw - 2rem));
+  max-height: min(80vh, 52rem);
+  overflow-y: auto;
+  translate: var(--search-local-menu-offset, 0px) 0;
+}
+
+.askAiButton,
+.askAiAboutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #cfd8e3;
+  border-radius: 0.75rem;
+  background: var(--ifm-background-color, #fff);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.askAiButton {
+  box-sizing: border-box;
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.askAiButton:hover,
+.askAiAboutButton:hover {
+  border-color: #aab9cb;
+  background: var(--ifm-color-emphasis-100, #f7f9fc);
+}
+
+.askAiButton:focus-visible,
+.askAiAboutButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.askAiAction {
+  padding: 0.75rem 0.25rem 0.25rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200, #e5e7eb);
+}
+
+.askAiAboutButton {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.625rem;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+}
+
+@media (max-width: 996px) {
+  .searchControls :global(.navbar__search) {
+    flex-basis: 9rem;
+    width: 9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .searchControls :global(.navbar__search) :global([class*="dropdownMenu"]) {
+    width: min(var(--search-local-modal-width-sm, 340px), calc(100vw - 2rem));
+  }
+
+  .searchControls :global(.navbar__search) {
+    flex-basis: 2rem;
+    width: 2rem;
+  }
+
+  .searchControls :global(.navbar__search):has(
+      :global(.navbar__search-input:focus)
+    ) {
+    flex-basis: 9rem;
+    width: 9rem;
+  }
+}
