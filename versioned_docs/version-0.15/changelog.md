@@ -13,7 +13,7 @@ To use the latest version of Devvit:
 
 **Release Date: December 21, 2026**
 
-**Community Status Support**. 
+**Community Status Support**
 
 Added new Community Status methods to the `reddit` package. Apps can now retrieve, update, and clear a subreddit's Community Status (the emoji displayed next to the subreddit’s name).
 
@@ -21,7 +21,7 @@ Added new Community Status methods to the `reddit` package. Apps can now retriev
 
 Fixed an issue where `subreddit.updateSettings()` unintentionally reset certain subreddit settings to their default values. The method now preserves existing settings that aren't explicitly updated and only accepts fields that can be modified.  
 
-**Wiki Rendering Fix**. 
+**Wiki Rendering Fix** 
 
 Fixed an issue where V2 wiki pages displayed Markdown as raw text instead of rendering it as formatted content.  
 
