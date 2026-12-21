@@ -1,4 +1,4 @@
-[**@devvit/reddit v0.15.9-dev**](../README.md)
+[**@devvit/reddit v0.15.10-dev**](../README.md)
 
 ***
 
@@ -69,6 +69,7 @@
 - [CommonFlair](type-aliases/CommonFlair.md)
 - [CommonSubmitPostOptions](type-aliases/CommonSubmitPostOptions.md)
 - [CommunityNameFormat](type-aliases/CommunityNameFormat.md)
+- [CommunityStatus](type-aliases/CommunityStatus.md)
 - [ConversationData](type-aliases/ConversationData.md)
 - [ConversationResponse](type-aliases/ConversationResponse.md)
 - [ConversationStateFilter](type-aliases/ConversationStateFilter.md)
@@ -151,6 +152,7 @@
 - [SecureMedia](type-aliases/SecureMedia.md)
 - [SendPrivateMessageAsSubredditOptions](type-aliases/SendPrivateMessageAsSubredditOptions.md)
 - [SendPrivateMessageOptions](type-aliases/SendPrivateMessageOptions.md)
+- [SetCommunityStatusOptions](type-aliases/SetCommunityStatusOptions.md)
 - [SetCustomPostTextFallbackOptions](type-aliases/SetCustomPostTextFallbackOptions.md)
 - [SetFlairOptions](type-aliases/SetFlairOptions.md)
 - [SetPostFlairOptions](type-aliases/SetPostFlairOptions.md)
