@@ -135,9 +135,9 @@ Events must reflect **intentional, committed user actions**.
     - Avoid early input events such as `mouseDown` or `touchStart`
     - These interactions may be accidental or canceled before completion
 
-### App allowlist
+### App approval
 
-Telemetry is restricted by a server-side allowlist. Your app will only emit journey events after it has been approved in the review process. Requests from non-allowlisted apps will get a message that the event was dropped.
+Journeys telemetry is only available to apps that have been approved through the [review process](https://developers.reddit.com/docs/guides/launch/launch-guide#how-to-launch-an-app). Requests from unapproved apps are dropped, and the server will return an error message.
 
 ### Platform constraints
 
