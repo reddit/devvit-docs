@@ -1,7 +1,7 @@
 type KapaOpenOptions = {
   mode: "ai";
   query: string;
-  submit: false;
+  submit: boolean;
 };
 
 type KapaCommand = (command: "open", options: KapaOpenOptions) => void;
@@ -19,7 +19,7 @@ type KapaLocation = {
 
 let lastOpenedLocation: string | undefined;
 
-function openKapa(query = ""): void {
+export function openKapa(query = "", submit = false): void {
   if (!window.Kapa) {
     // Kapa's preinitialization queue handles links opened before its async script loads.
     // https://docs.kapa.ai/integrations/website-widget/javascript-api/preinitialize
@@ -33,7 +33,7 @@ function openKapa(query = ""): void {
     window.Kapa = queuedKapa;
   }
 
-  const options: KapaOpenOptions = { mode: "ai", query, submit: false };
+  const options: KapaOpenOptions = { mode: "ai", query, submit };
   if ("open" in window.Kapa && typeof window.Kapa.open === "function") {
     window.Kapa.open(options);
   } else if (typeof window.Kapa === "function") {
